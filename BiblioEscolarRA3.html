@@ -1,0 +1,1266 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BiblioEscolar - Versión Beta RA3</title>
+<style>
+:root {
+  --tinta: #12343b;
+  --tinta-2: #1d4f59;
+  --fondo: #eef3f4;
+  --superficie: #ffffff;
+  --linea: #cfdadd;
+  --texto: #1a2326;
+  --suave: #5b6b70;
+  --ambar: #e9a820;
+  --ok: #1b7f4b;
+  --ok-fondo: #e2f3ea;
+  --alerta: #a3341f;
+  --alerta-fondo: #fbe6e1;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--fondo);
+  color: var(--texto);
+  line-height: 1.5;
+}
+
+h1,
+h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--tinta);
+  margin: 0 0 0.5rem;
+}
+h1 {
+  font-size: 1.7rem;
+}
+h2 {
+  font-size: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+}
+
+/* ---------- barra superior ---------- */
+.barra {
+  background: var(--tinta);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 4px solid var(--ambar);
+}
+.marca {
+  font-family: Georgia, serif;
+  font-size: 1.3rem;
+  font-weight: bold;
+}
+.barra nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+.usuario {
+  margin: 0 0.5rem;
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+.nav {
+  background: transparent;
+  color: #fff;
+  border: 1px solid transparent;
+  padding: 0.4rem 0.75rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+.nav:hover {
+  background: var(--tinta-2);
+}
+.nav.activo {
+  border-color: var(--ambar);
+}
+
+/* ---------- avisos ---------- */
+.aviso {
+  max-width: 960px;
+  margin: 1rem auto 0;
+  padding: 0.7rem 1rem;
+  border-radius: 6px;
+  width: calc(100% - 2rem);
+}
+.aviso.ok {
+  background: var(--ok-fondo);
+  color: var(--ok);
+}
+.aviso.alerta {
+  background: var(--alerta-fondo);
+  color: var(--alerta);
+}
+
+/* ---------- tarjetas y formularios ---------- */
+.tarjeta {
+  background: var(--superficie);
+  border: 1px solid var(--linea);
+  border-radius: 10px;
+  padding: 1.25rem;
+}
+.formulario {
+  max-width: 440px;
+  margin: 1rem auto;
+}
+.formulario.ancho {
+  max-width: none;
+  margin: 1rem 0;
+}
+.campo {
+  display: block;
+  margin-bottom: 0.9rem;
+}
+.campo span {
+  display: block;
+  font-size: 0.9rem;
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+}
+input,
+select {
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--linea);
+  border-radius: 6px;
+  font-size: 1rem;
+  background: #fff;
+  color: var(--texto);
+}
+input:focus-visible,
+select:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--ambar);
+  outline-offset: 2px;
+}
+.error {
+  color: var(--alerta);
+  font-size: 0.85rem;
+  display: block;
+  margin-top: 0.25rem;
+}
+.suave {
+  color: var(--suave);
+}
+.pista {
+  font-size: 0.8rem;
+  color: var(--suave);
+  border-top: 1px dashed var(--linea);
+  padding-top: 0.6rem;
+}
+.vacio {
+  background: var(--superficie);
+  border: 1px dashed var(--linea);
+  border-radius: 8px;
+  padding: 1rem;
+  color: var(--suave);
+}
+
+/* ---------- botones ---------- */
+button {
+  font-family: inherit;
+}
+.primario {
+  background: var(--tinta);
+  color: #fff;
+  border: none;
+  padding: 0.65rem 1.1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+.primario:hover {
+  background: var(--tinta-2);
+}
+.secundario {
+  background: #fff;
+  color: var(--tinta);
+  border: 1px solid var(--tinta);
+  padding: 0.35rem 0.7rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.secundario:hover {
+  background: var(--fondo);
+}
+.enlace {
+  background: none;
+  border: none;
+  color: var(--tinta-2);
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: inherit;
+  padding: 0;
+}
+
+/* ---------- catálogo ---------- */
+.filtros {
+  display: grid;
+  grid-template-columns: 1fr 200px;
+  gap: 0.75rem;
+  margin: 0.75rem 0;
+}
+.rejilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 0.9rem;
+}
+.libro {
+  text-align: left;
+  background: var(--superficie);
+  border: 1px solid var(--linea);
+  border-left: 6px solid var(--tinta);
+  border-radius: 6px;
+  padding: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  cursor: pointer;
+  font-size: 0.95rem;
+  color: var(--texto);
+}
+.libro:hover {
+  border-left-color: var(--ambar);
+}
+.chip {
+  display: inline-block;
+  width: fit-content;
+  margin-top: 0.4rem;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  background: #e6ecee;
+  font-size: 0.85rem;
+}
+.chip.ok {
+  background: var(--ok-fondo);
+  color: var(--ok);
+}
+.chip.alerta {
+  background: var(--alerta-fondo);
+  color: var(--alerta);
+}
+
+/* ---------- detalle ---------- */
+.datos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.75rem;
+  margin: 1rem 0;
+}
+.datos dt {
+  font-size: 0.8rem;
+  color: var(--suave);
+}
+.datos dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+/* ---------- tablas y listas ---------- */
+.tabla-scroll {
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--superficie);
+  border: 1px solid var(--linea);
+}
+th,
+td {
+  text-align: left;
+  padding: 0.6rem 0.7rem;
+  border-bottom: 1px solid var(--linea);
+  font-size: 0.92rem;
+}
+th {
+  background: #e6ecee;
+}
+tr.vencido td {
+  background: var(--alerta-fondo);
+}
+.lista {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 0.75rem;
+}
+.fila {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* ---------- RA3: administración, plazo e IA ---------- */
+.rejilla-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0 0.9rem;
+}
+.acciones {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.peligro {
+  background: #fff;
+  color: var(--alerta);
+  border: 1px solid var(--alerta);
+  padding: 0.35rem 0.7rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.peligro:hover {
+  background: var(--alerta-fondo);
+}
+.asistente {
+  margin: 0.75rem 0 1rem;
+  border-left: 6px solid var(--ambar);
+}
+.asistente form {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.asistente input {
+  flex: 1;
+  min-width: 200px;
+}
+
+@media (max-width: 560px) {
+  .filtros {
+    grid-template-columns: 1fr;
+  }
+}
+
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@babel/standalone@7.24.7/babel.min.js"></script>
+
+<script type="text/babel">
+const { useState, useEffect } = React;
+
+/* =====================================================
+   REGLAS Y UTILIDADES (matemática aplicada)
+   ===================================================== */
+const TARIFA_MULTA = 0.5; // S/ por día de retraso
+const DIAS_PRESTAMO_INICIAL = 7; // días hábiles de préstamo (el bibliotecario puede cambiarlo)
+
+const hoy = () => {
+  const d = new Date();
+  d.setHours(0, 0, 0, 0);
+  return d;
+};
+const aISO = (d) => d.toLocaleDateString("en-CA"); // AAAA-MM-DD
+const deISO = (s) => new Date(s + "T00:00:00");
+const desplazar = (n) => {
+  const d = hoy();
+  d.setDate(d.getDate() + n);
+  return aISO(d);
+};
+
+// Fecha límite = fecha de préstamo + N días hábiles (se saltan sábado y domingo)
+function sumarDiasHabiles(fecha, n) {
+  const d = new Date(fecha);
+  let sumados = 0;
+  while (sumados < n) {
+    d.setDate(d.getDate() + 1);
+    const dia = d.getDay();
+    if (dia !== 0 && dia !== 6) sumados++;
+  }
+  return d;
+}
+
+// Días de retraso = fecha de referencia - fecha límite (mínimo 0)
+const diasRetraso = (vence, ref = hoy()) =>
+  Math.max(0, Math.round((ref - deISO(vence)) / 86400000));
+
+// Multa = días de retraso x tarifa diaria
+const calcularMulta = (vence, ref) => diasRetraso(vence, ref) * TARIFA_MULTA;
+
+const soles = (n) => "S/ " + n.toFixed(2);
+const emailValido = (s) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s);
+const codigoValido = (s) => /^E\d{6}$/.test(s);
+// Quita tildes y mayúsculas para comparar textos
+const norm = (s) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+
+/* ---------- Persistencia en localStorage ---------- */
+const CLAVE_DATOS = "biblioescolar-datos-v1";
+function cargarGuardado() {
+  try {
+    const t = localStorage.getItem(CLAVE_DATOS);
+    return t ? JSON.parse(t) : null;
+  } catch (e) {
+    return null;
+  }
+}
+function guardarDatos(datos) {
+  try {
+    localStorage.setItem(CLAVE_DATOS, JSON.stringify(datos));
+  } catch (e) {}
+}
+
+// Stock disponible = total de ejemplares - préstamos activos
+const stockDisponible = (libro, prestamos) =>
+  libro.total - prestamos.filter((p) => p.libroId === libro.id && !p.devuelto).length;
+
+/* =====================================================
+   DATOS DE EJEMPLO
+   ===================================================== */
+const USUARIOS_INICIALES = [
+  { nombre: "Rosa Medina", codigo: null, email: "biblioteca@colegio.edu.pe", clave: "123456", rol: "bibliotecario" },
+  { nombre: "Ana Torres", codigo: "E202601", email: "ana@colegio.edu.pe", clave: "123456", rol: "estudiante" },
+  { nombre: "Luis Ramos", codigo: "E202602", email: "luis@colegio.edu.pe", clave: "123456", rol: "estudiante" },
+  { nombre: "Carla Díaz", codigo: "E202603", email: "carla@colegio.edu.pe", clave: "123456", rol: "estudiante" },
+];
+
+const LIBROS_INICIALES = [
+  { id: 1, titulo: "Cien años de soledad", autor: "Gabriel García Márquez", categoria: "Novela", total: 3, ubicacion: "Estante A2", cola: [] },
+  { id: 2, titulo: "El principito", autor: "Antoine de Saint-Exupéry", categoria: "Novela", total: 2, ubicacion: "Estante A3", cola: [] },
+  { id: 3, titulo: "Álgebra", autor: "Aurelio Baldor", categoria: "Matemática", total: 1, ubicacion: "Estante B1", cola: ["E202602"] },
+  { id: 4, titulo: "Paco Yunque", autor: "César Vallejo", categoria: "Cuento", total: 2, ubicacion: "Estante A5", cola: [] },
+  { id: 5, titulo: "Física conceptual", autor: "Paul G. Hewitt", categoria: "Ciencias", total: 2, ubicacion: "Estante D1", cola: [] },
+  { id: 6, titulo: "Atlas del mundo", autor: "National Geographic", categoria: "Geografía", total: 1, ubicacion: "Estante E2", cola: [] },
+  { id: 7, titulo: "Los ríos profundos", autor: "José María Arguedas", categoria: "Novela", total: 2, ubicacion: "Estante A4", cola: [] },
+  { id: 8, titulo: "Biología", autor: "Helena Curtis", categoria: "Ciencias", total: 1, ubicacion: "Estante D3", cola: [] },
+];
+
+const PRESTAMOS_INICIALES = [
+  { id: 1, libroId: 1, codigo: "E202601", fecha: desplazar(-12), vence: desplazar(-5), devuelto: null },
+  { id: 2, libroId: 2, codigo: "E202602", fecha: desplazar(-2), vence: desplazar(5), devuelto: null },
+  { id: 3, libroId: 3, codigo: "E202603", fecha: desplazar(-3), vence: desplazar(4), devuelto: null },
+  { id: 4, libroId: 4, codigo: "E202601", fecha: desplazar(-30), vence: desplazar(-21), devuelto: desplazar(-22) },
+];
+
+/* =====================================================
+   COMPONENTE PEQUEÑO: campo con mensaje de error
+   ===================================================== */
+function Campo({ etiqueta, error, children }) {
+  return (
+    <label className="campo">
+      <span>{etiqueta}</span>
+      {children}
+      {error && (
+        <small className="error" role="alert">
+          {error}
+        </small>
+      )}
+    </label>
+  );
+}
+
+/* =====================================================
+   PANTALLA: INICIO DE SESIÓN
+   ===================================================== */
+function Login({ usuarios, onLogin, irA }) {
+  const [email, setEmail] = useState("");
+  const [clave, setClave] = useState("");
+  const [errores, setErrores] = useState({});
+
+  const enviar = (e) => {
+    e.preventDefault();
+    const er = {};
+    if (!email.trim()) er.email = "Campo obligatorio";
+    else if (!emailValido(email.trim())) er.email = "Formato incorrecto";
+    if (!clave) er.clave = "Campo obligatorio";
+    else if (clave.length < 6) er.clave = "Mínimo 6 caracteres";
+    setErrores(er);
+    if (Object.keys(er).length) return;
+
+    const u = usuarios.find((x) => x.email === email.trim().toLowerCase() && x.clave === clave);
+    if (!u) {
+      setErrores({ general: "Correo o contraseña incorrectos" });
+      return;
+    }
+    onLogin(u);
+  };
+
+  return (
+    <section className="tarjeta formulario">
+      <h1>Iniciar sesión</h1>
+      <p className="suave">Accede con tu correo del colegio.</p>
+      <form onSubmit={enviar} noValidate>
+        <Campo etiqueta="Correo" error={errores.email}>
+          <input value={email} onChange={(e) => setEmail(e.target.value)} placeholder="ana@colegio.edu.pe" />
+        </Campo>
+        <Campo etiqueta="Contraseña" error={errores.clave}>
+          <input type="password" value={clave} onChange={(e) => setClave(e.target.value)} />
+        </Campo>
+        {errores.general && <p className="error" role="alert">{errores.general}</p>}
+        <button className="primario" type="submit">Ingresar</button>
+      </form>
+      <p className="suave">
+        ¿No tienes cuenta?{" "}
+        <button className="enlace" onClick={() => irA("registro")}>Regístrate</button>
+      </p>
+      <p className="pista">Prueba: biblioteca@colegio.edu.pe o ana@colegio.edu.pe, clave 123456</p>
+    </section>
+  );
+}
+
+/* =====================================================
+   PANTALLA: REGISTRO DE USUARIO
+   ===================================================== */
+function Registro({ usuarios, onRegistrar, volver }) {
+  const [f, setF] = useState({ nombre: "", codigo: "", email: "", clave: "", clave2: "" });
+  const [errores, setErrores] = useState({});
+  const cambiar = (campo) => (e) => setF({ ...f, [campo]: e.target.value });
+
+  const enviar = (e) => {
+    e.preventDefault();
+    const er = {};
+    const codigo = f.codigo.trim().toUpperCase();
+    const email = f.email.trim().toLowerCase();
+
+    if (!f.nombre.trim()) er.nombre = "Campo obligatorio";
+    if (!codigo) er.codigo = "Campo obligatorio";
+    else if (!codigoValido(codigo)) er.codigo = "Formato incorrecto (ejemplo: E202610)";
+    else if (usuarios.some((u) => u.codigo === codigo)) er.codigo = "Ese código ya está registrado";
+    if (!email) er.email = "Campo obligatorio";
+    else if (!emailValido(email)) er.email = "Formato incorrecto";
+    else if (usuarios.some((u) => u.email === email)) er.email = "Ese correo ya está registrado";
+    if (!f.clave) er.clave = "Campo obligatorio";
+    else if (f.clave.length < 6) er.clave = "Mínimo 6 caracteres";
+    if (f.clave2 !== f.clave) er.clave2 = "Las contraseñas no coinciden";
+
+    setErrores(er);
+    if (Object.keys(er).length) return;
+    onRegistrar({ nombre: f.nombre.trim(), codigo, email, clave: f.clave, rol: "estudiante" });
+  };
+
+  return (
+    <section className="tarjeta formulario">
+      <h1>Crear cuenta de estudiante</h1>
+      <form onSubmit={enviar} noValidate>
+        <Campo etiqueta="Nombres y apellidos" error={errores.nombre}>
+          <input value={f.nombre} onChange={cambiar("nombre")} />
+        </Campo>
+        <Campo etiqueta="Código de estudiante" error={errores.codigo}>
+          <input value={f.codigo} onChange={cambiar("codigo")} placeholder="E202610" />
+        </Campo>
+        <Campo etiqueta="Correo" error={errores.email}>
+          <input value={f.email} onChange={cambiar("email")} />
+        </Campo>
+        <Campo etiqueta="Contraseña" error={errores.clave}>
+          <input type="password" value={f.clave} onChange={cambiar("clave")} />
+        </Campo>
+        <Campo etiqueta="Repetir contraseña" error={errores.clave2}>
+          <input type="password" value={f.clave2} onChange={cambiar("clave2")} />
+        </Campo>
+        <button className="primario" type="submit">Crear cuenta</button>
+      </form>
+      <p className="suave">
+        <button className="enlace" onClick={volver}>Ya tengo cuenta</button>
+      </p>
+    </section>
+  );
+}
+
+/* =====================================================
+   PANTALLA: CATÁLOGO (búsqueda en tiempo real)
+   ===================================================== */
+function Catalogo({ libros, prestamos, irA }) {
+  const [texto, setTexto] = useState("");
+  const [categoria, setCategoria] = useState("Todas");
+  const categorias = ["Todas", ...new Set(libros.map((l) => l.categoria))];
+
+  const q = texto.trim().toLowerCase();
+  const resultados = libros.filter(
+    (l) =>
+      (categoria === "Todas" || l.categoria === categoria) &&
+      (l.titulo.toLowerCase().includes(q) || l.autor.toLowerCase().includes(q))
+  );
+
+  return (
+    <section>
+      <h1>Catálogo de libros</h1>
+      <Recomendador libros={libros} prestamos={prestamos} irA={irA} />
+      <div className="filtros">
+        <input
+          type="search"
+          placeholder="Buscar por título o autor"
+          value={texto}
+          onChange={(e) => setTexto(e.target.value)}
+          aria-label="Buscar libro"
+        />
+        <select value={categoria} onChange={(e) => setCategoria(e.target.value)} aria-label="Categoría">
+          {categorias.map((c) => (
+            <option key={c}>{c}</option>
+          ))}
+        </select>
+      </div>
+      <p className="suave">{resultados.length} libro(s) encontrado(s)</p>
+
+      {resultados.length === 0 && <p className="vacio">No hay libros con ese criterio. Prueba con otro título o categoría.</p>}
+
+      <div className="rejilla">
+        {resultados.map((l) => {
+          const stock = stockDisponible(l, prestamos);
+          return (
+            <button key={l.id} className="libro" onClick={() => irA("detalle", l.id)}>
+              <strong>{l.titulo}</strong>
+              <span>{l.autor}</span>
+              <span className="suave">{l.categoria}</span>
+              <span className={stock > 0 ? "chip ok" : "chip alerta"}>
+                {stock > 0 ? `${stock} disponible(s)` : "Agotado"}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+/* =====================================================
+   PANTALLA: DETALLE DEL LIBRO
+   ===================================================== */
+function Detalle({ libro, prestamos, usuario, plazo, onUnirseCola, irA }) {
+  if (!libro) return <p className="vacio">Selecciona un libro desde el catálogo.</p>;
+  const stock = stockDisponible(libro, prestamos);
+  const esBiblio = usuario.rol === "bibliotecario";
+  const posicion = libro.cola.indexOf(usuario.codigo) + 1;
+  const vence = aISO(sumarDiasHabiles(hoy(), plazo));
+
+  return (
+    <section className="tarjeta">
+      <h1>{libro.titulo}</h1>
+      <p>{libro.autor}</p>
+      <dl className="datos">
+        <div><dt>Categoría</dt><dd>{libro.categoria}</dd></div>
+        <div><dt>Ubicación</dt><dd>{libro.ubicacion}</dd></div>
+        <div><dt>Ejemplares</dt><dd>{libro.total}</dd></div>
+        <div><dt>Disponibles</dt><dd>{stock}</dd></div>
+        <div><dt>Lista de espera</dt><dd>{libro.cola.length} estudiante(s)</dd></div>
+      </dl>
+
+      {stock > 0 ? (
+        <p>
+          Si lo pides hoy, deberás devolverlo el <strong>{vence}</strong> ({plazo} días hábiles).
+        </p>
+      ) : (
+        <p className="error">Sin ejemplares disponibles por ahora.</p>
+      )}
+
+      {!esBiblio && stock > 0 && <p className="suave">Acércate al mostrador de la biblioteca para llevarlo.</p>}
+
+      {!esBiblio && stock === 0 && posicion === 0 && (
+        <button className="primario" onClick={() => onUnirseCola(libro.id)}>Unirme a la lista de espera</button>
+      )}
+      {!esBiblio && posicion > 0 && (
+        <p className="chip ok">Estás en la lista de espera, puesto n.º {posicion}</p>
+      )}
+      {esBiblio && (
+        <button className="primario" onClick={() => irA("prestamos")}>Ir a registrar préstamo</button>
+      )}
+    </section>
+  );
+}
+
+/* =====================================================
+   PANTALLA: PRÉSTAMOS DEL BIBLIOTECARIO
+   ===================================================== */
+function GestionPrestamos({ libros, prestamos, usuarios, plazo, onCambiarPlazo, onPrestar, onDevolver }) {
+  const [codigo, setCodigo] = useState("");
+  const [libroId, setLibroId] = useState("");
+  const [errores, setErrores] = useState({});
+
+  const libroSel = libros.find((l) => l.id === Number(libroId));
+  const venceVista = libroSel ? aISO(sumarDiasHabiles(hoy(), plazo)) : null;
+  const activos = prestamos.filter((p) => !p.devuelto);
+  const totalMultas = activos.reduce((s, p) => s + calcularMulta(p.vence), 0);
+
+  const registrar = (e) => {
+    e.preventDefault();
+    const er = {};
+    const cod = codigo.trim().toUpperCase();
+
+    if (!cod) er.codigo = "Campo obligatorio";
+    else if (!codigoValido(cod)) er.codigo = "Formato incorrecto (ejemplo: E202601)";
+    else if (!usuarios.some((u) => u.codigo === cod)) er.codigo = "No existe un estudiante con ese código";
+    if (!libroSel) er.libro = "Selecciona un libro";
+
+    if (!er.codigo && !er.libro) {
+      if (stockDisponible(libroSel, prestamos) <= 0) er.libro = "Sin stock disponible de este libro";
+      const vencidos = activos.filter((p) => p.codigo === cod && diasRetraso(p.vence) > 0);
+      if (vencidos.length > 0) er.codigo = "El estudiante tiene préstamos vencidos y multa pendiente";
+    }
+
+    setErrores(er);
+    if (Object.keys(er).length) return;
+    onPrestar(cod, libroSel.id);
+    setCodigo("");
+    setLibroId("");
+  };
+
+  const devolver = (p) => {
+    const libro = libros.find((l) => l.id === p.libroId);
+    const m = calcularMulta(p.vence);
+    const texto = `¿Confirmar la devolución de "${libro.titulo}"?` + (m > 0 ? `\nMulta a cobrar: ${soles(m)}` : "");
+    if (window.confirm(texto)) onDevolver(p.id);
+  };
+
+  return (
+    <section>
+      <h1>Préstamos y devoluciones</h1>
+
+      <PlazoPrestamo plazo={plazo} onCambiar={onCambiarPlazo} />
+
+      <div className="tarjeta formulario ancho">
+        <h2>Registrar préstamo</h2>
+        <form onSubmit={registrar} noValidate>
+          <Campo etiqueta="Código del estudiante" error={errores.codigo}>
+            <input value={codigo} onChange={(e) => setCodigo(e.target.value)} placeholder="E202602" />
+          </Campo>
+          <Campo etiqueta="Libro" error={errores.libro}>
+            <select value={libroId} onChange={(e) => setLibroId(e.target.value)}>
+              <option value="">Selecciona un libro</option>
+              {libros.map((l) => (
+                <option key={l.id} value={l.id}>
+                  {l.titulo} ({stockDisponible(l, prestamos)} disp.)
+                </option>
+              ))}
+            </select>
+          </Campo>
+          {venceVista && (
+            <p className="suave">Fecha límite de devolución: <strong>{venceVista}</strong></p>
+          )}
+          <button className="primario" type="submit">Registrar préstamo</button>
+        </form>
+      </div>
+
+      <h2>Préstamos activos</h2>
+      <p className="suave">Multas pendientes en total: <strong>{soles(totalMultas)}</strong> (tarifa {soles(TARIFA_MULTA)} por día)</p>
+      {activos.length === 0 && <p className="vacio">No hay préstamos activos.</p>}
+      <div className="tabla-scroll">
+        {activos.length > 0 && (
+          <table>
+            <thead>
+              <tr><th>Libro</th><th>Estudiante</th><th>Vence</th><th>Retraso</th><th>Multa</th><th></th></tr>
+            </thead>
+            <tbody>
+              {activos.map((p) => {
+                const libro = libros.find((l) => l.id === p.libroId);
+                const est = usuarios.find((u) => u.codigo === p.codigo);
+                const dias = diasRetraso(p.vence);
+                return (
+                  <tr key={p.id} className={dias > 0 ? "vencido" : ""}>
+                    <td>{libro.titulo}</td>
+                    <td>{est ? est.nombre : p.codigo}</td>
+                    <td>{p.vence}</td>
+                    <td>{dias > 0 ? `${dias} día(s)` : "A tiempo"}</td>
+                    <td>{soles(calcularMulta(p.vence))}</td>
+                    <td><button className="secundario" onClick={() => devolver(p)}>Registrar devolución</button></td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        )}
+      </div>
+    </section>
+  );
+}
+
+/* =====================================================
+   PANTALLA: MIS PRÉSTAMOS (estudiante)
+   ===================================================== */
+function MisPrestamos({ libros, prestamos, usuario }) {
+  const mios = prestamos.filter((p) => p.codigo === usuario.codigo).sort((a, b) => b.id - a.id);
+  const multaTotal = mios.reduce((s, p) => s + calcularMulta(p.vence, p.devuelto ? deISO(p.devuelto) : hoy()), 0);
+
+  return (
+    <section>
+      <h1>Mis préstamos</h1>
+      <p className="suave">Total de multas: <strong>{soles(multaTotal)}</strong></p>
+      {mios.length === 0 && <p className="vacio">Aún no tienes préstamos. Busca un libro en el catálogo.</p>}
+      <div className="lista">
+        {mios.map((p) => {
+          const libro = libros.find((l) => l.id === p.libroId);
+          const ref = p.devuelto ? deISO(p.devuelto) : hoy();
+          const dias = diasRetraso(p.vence, ref);
+          let estado;
+          if (p.devuelto) estado = <span className="chip">Devuelto el {p.devuelto}</span>;
+          else if (dias > 0) estado = <span className="chip alerta">Vencido hace {dias} día(s) · multa {soles(calcularMulta(p.vence))}</span>;
+          else estado = <span className="chip ok">En curso, vence el {p.vence}</span>;
+          return (
+            <div className="tarjeta fila" key={p.id}>
+              <div>
+                <strong>{libro.titulo}</strong>
+                <div className="suave">Prestado el {p.fecha}</div>
+              </div>
+              {estado}
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+/* =====================================================
+   RA3: PLAZO DE PRÉSTAMO CONFIGURABLE (1 a 30 días hábiles)
+   ===================================================== */
+function PlazoPrestamo({ plazo, onCambiar }) {
+  const [valor, setValor] = useState(String(plazo));
+  const [error, setError] = useState("");
+
+  const guardar = (e) => {
+    e.preventDefault();
+    const v = valor.trim();
+    if (!v) return setError("Campo obligatorio");
+    if (!/^\d+$/.test(v) || Number(v) < 1 || Number(v) > 30) {
+      return setError("El plazo debe ser un entero entre 1 y 30 días hábiles");
+    }
+    setError("");
+    onCambiar(Number(v));
+  };
+
+  return (
+    <form className="tarjeta formulario ancho" onSubmit={guardar} noValidate>
+      <h2>Plazo de préstamo</h2>
+      <p className="suave">
+        Plazo actual: <strong>{plazo} días hábiles</strong> (sin contar sábados ni domingos)
+      </p>
+      <Campo etiqueta="Nuevo plazo (1 a 30 días hábiles)" error={error}>
+        <input value={valor} onChange={(e) => setValor(e.target.value)} inputMode="numeric" />
+      </Campo>
+      <button className="primario" type="submit">Cambiar plazo</button>
+    </form>
+  );
+}
+
+/* =====================================================
+   RA3: CRUD DE LIBROS (agregar, editar, eliminar)
+   ===================================================== */
+const FORM_VACIO = { titulo: "", autor: "", categoria: "", total: "", ubicacion: "" };
+
+function AdminLibros({ libros, prestamos, onGuardar, onEliminar, onRestablecer }) {
+  const [f, setF] = useState(FORM_VACIO);
+  const [editando, setEditando] = useState(null);
+  const [errores, setErrores] = useState({});
+  const cambiar = (c) => (e) => setF({ ...f, [c]: e.target.value });
+
+  const limpiar = () => {
+    setF(FORM_VACIO);
+    setEditando(null);
+    setErrores({});
+  };
+
+  const enviar = (e) => {
+    e.preventDefault();
+    const er = {};
+    const titulo = f.titulo.trim();
+    const autor = f.autor.trim();
+    const categoria = f.categoria.trim();
+    const ubicacion = f.ubicacion.trim();
+    const t = f.total.trim();
+
+    if (!titulo) er.titulo = "Campo obligatorio";
+    if (!autor) er.autor = "Campo obligatorio";
+    if (!categoria) er.categoria = "Campo obligatorio";
+    if (!ubicacion) er.ubicacion = "Campo obligatorio";
+
+    if (!t) er.total = "Campo obligatorio";
+    else if (!/^\d+$/.test(t) || Number(t) < 1) er.total = "Debe ser un entero mayor o igual a 1";
+    else if (editando) {
+      const prestados = prestamos.filter((p) => p.libroId === editando && !p.devuelto).length;
+      if (Number(t) < prestados) er.total = `No puede ser menor a los ejemplares prestados (${prestados})`;
+    }
+
+    if (
+      titulo && autor &&
+      libros.some((l) => l.id !== editando && norm(l.titulo) === norm(titulo) && norm(l.autor) === norm(autor))
+    ) {
+      er.titulo = "Este libro ya existe en el catálogo";
+    }
+
+    setErrores(er);
+    if (Object.keys(er).length) return;
+    onGuardar({ titulo, autor, categoria, ubicacion, total: Number(t) }, editando);
+    limpiar();
+  };
+
+  const editar = (l) => {
+    setEditando(l.id);
+    setF({ titulo: l.titulo, autor: l.autor, categoria: l.categoria, total: String(l.total), ubicacion: l.ubicacion });
+    setErrores({});
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  return (
+    <section>
+      <h1>Administrar libros</h1>
+
+      <form className="tarjeta formulario ancho" onSubmit={enviar} noValidate>
+        <h2>{editando ? "Editar libro" : "Agregar libro"}</h2>
+        <div className="rejilla-form">
+          <Campo etiqueta="Título" error={errores.titulo}>
+            <input value={f.titulo} onChange={cambiar("titulo")} />
+          </Campo>
+          <Campo etiqueta="Autor" error={errores.autor}>
+            <input value={f.autor} onChange={cambiar("autor")} />
+          </Campo>
+          <Campo etiqueta="Categoría" error={errores.categoria}>
+            <input value={f.categoria} onChange={cambiar("categoria")} />
+          </Campo>
+          <Campo etiqueta="Total de ejemplares" error={errores.total}>
+            <input value={f.total} onChange={cambiar("total")} inputMode="numeric" />
+          </Campo>
+          <Campo etiqueta="Ubicación" error={errores.ubicacion}>
+            <input value={f.ubicacion} onChange={cambiar("ubicacion")} placeholder="Estante A1" />
+          </Campo>
+        </div>
+        <div className="acciones">
+          <button className="primario" type="submit">{editando ? "Guardar cambios" : "Agregar libro"}</button>
+          {editando && <button type="button" className="secundario" onClick={limpiar}>Cancelar</button>}
+        </div>
+      </form>
+
+      <h2>Libros registrados ({libros.length})</h2>
+      <div className="tabla-scroll">
+        <table>
+          <thead>
+            <tr><th>Título</th><th>Autor</th><th>Categoría</th><th>Total</th><th>Disp.</th><th></th></tr>
+          </thead>
+          <tbody>
+            {libros.map((l) => (
+              <tr key={l.id}>
+                <td>{l.titulo}</td>
+                <td>{l.autor}</td>
+                <td>{l.categoria}</td>
+                <td>{l.total}</td>
+                <td>{stockDisponible(l, prestamos)}</td>
+                <td>
+                  <div className="acciones">
+                    <button className="secundario" onClick={() => editar(l)}>Editar</button>
+                    <button className="peligro" onClick={() => onEliminar(l)}>Eliminar</button>
+                  </div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <p className="pista">
+        Los datos se guardan en este navegador (localStorage).{" "}
+        <button className="enlace" onClick={onRestablecer}>Restablecer datos de ejemplo</button>
+      </p>
+    </section>
+  );
+}
+
+/* =====================================================
+   RA3: ASISTENTE DE RECOMENDACIÓN (recomendador local)
+   Compara las palabras de la consulta con título, autor y
+   categoría; solo sugiere libros con ejemplares disponibles.
+   No se envía ningún dato personal.
+   ===================================================== */
+const PALABRAS_VACIAS = new Set([
+  "quiero", "quisiera", "busco", "necesito", "una", "un", "unos", "unas", "el", "la", "los", "las",
+  "de", "del", "sobre", "que", "para", "con", "libro", "libros", "algo", "me", "recomienda",
+  "recomiendame", "dame", "tema", "y", "o", "en", "por", "mi", "muy",
+]);
+
+function coincide(t, texto) {
+  return norm(texto)
+    .split(/[^a-z0-9]+/)
+    .some((w) => w === t || (t.length >= 4 && w.length >= 4 && (w.startsWith(t) || t.startsWith(w))));
+}
+
+function recomendar(consulta, libros, prestamos) {
+  const palabras = norm(consulta).split(/[^a-z0-9]+/).filter((w) => w && !PALABRAS_VACIAS.has(w));
+  return libros
+    .map((l) => {
+      let puntos = 0;
+      palabras.forEach((t) => {
+        if (coincide(t, l.categoria)) puntos += 3;
+        if (coincide(t, l.titulo)) puntos += 2;
+        if (coincide(t, l.autor)) puntos += 2;
+      });
+      return { libro: l, puntos };
+    })
+    .filter((x) => x.puntos > 0 && stockDisponible(x.libro, prestamos) > 0)
+    .sort((a, b) => b.puntos - a.puntos)
+    .slice(0, 3)
+    .map((x) => x.libro);
+}
+
+function Recomendador({ libros, prestamos, irA }) {
+  const [consulta, setConsulta] = useState("");
+  const [resultado, setResultado] = useState(null);
+
+  const preguntar = (e) => {
+    e.preventDefault();
+    if (!consulta.trim()) return setResultado({ error: "Campo obligatorio" });
+    try {
+      setResultado({ sugeridos: recomendar(consulta, libros, prestamos) });
+    } catch (err) {
+      setResultado({ error: "El asistente de IA no está disponible en este momento" });
+    }
+  };
+
+  return (
+    <div className="tarjeta asistente">
+      <h2 style={{ marginTop: 0 }}>Asistente de recomendación</h2>
+      <p className="suave">Cuéntame qué buscas, por ejemplo: “quiero una novela”.</p>
+      <form onSubmit={preguntar} noValidate>
+        <input
+          value={consulta}
+          onChange={(e) => setConsulta(e.target.value)}
+          placeholder="¿Qué te gustaría leer?"
+          aria-label="Consulta al asistente"
+        />
+        <button className="primario" type="submit">Recomendar</button>
+      </form>
+      {resultado && resultado.error && <p className="error" role="alert">{resultado.error}</p>}
+      {resultado && resultado.sugeridos && resultado.sugeridos.length === 0 && (
+        <p className="suave">No encontré libros disponibles para esa búsqueda. Prueba con una categoría o un autor.</p>
+      )}
+      {resultado && resultado.sugeridos && resultado.sugeridos.length > 0 && (
+        <div className="rejilla" style={{ marginTop: "0.75rem" }}>
+          {resultado.sugeridos.map((l) => (
+            <button key={l.id} className="libro" onClick={() => irA("detalle", l.id)}>
+              <strong>{l.titulo}</strong>
+              <span>{l.autor}</span>
+              <span className="chip ok">{stockDisponible(l, prestamos)} disponible(s)</span>
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* =====================================================
+   APLICACIÓN PRINCIPAL
+   ===================================================== */
+function App() {
+  const [guardado] = useState(cargarGuardado);
+  const [usuarios, setUsuarios] = useState(guardado && guardado.usuarios ? guardado.usuarios : USUARIOS_INICIALES);
+  const [libros, setLibros] = useState(guardado && guardado.libros ? guardado.libros : LIBROS_INICIALES);
+  const [prestamos, setPrestamos] = useState(guardado && guardado.prestamos ? guardado.prestamos : PRESTAMOS_INICIALES);
+  const [plazo, setPlazo] = useState(guardado && guardado.plazo ? guardado.plazo : DIAS_PRESTAMO_INICIAL);
+  const [usuario, setUsuario] = useState(null);
+
+  // Persistencia: los datos no se pierden al recargar la página
+  useEffect(() => {
+    guardarDatos({ usuarios, libros, prestamos, plazo });
+  }, [usuarios, libros, prestamos, plazo]);
+
+  // Navegación: la "pila" guarda las pantallas visitadas para poder volver
+  const [pantalla, setPantalla] = useState("login");
+  const [pila, setPila] = useState([]);
+  const [libroSel, setLibroSel] = useState(null);
+  const [aviso, setAviso] = useState(null);
+
+  const avisar = (tipo, texto) => {
+    setAviso({ tipo, texto });
+    setTimeout(() => setAviso(null), 3500);
+  };
+
+  const irA = (destino, libroId = null) => {
+    setPila([...pila, pantalla]);
+    setPantalla(destino);
+    if (libroId !== null) setLibroSel(libroId);
+  };
+
+  const volver = () => {
+    const copia = [...pila];
+    const anterior = copia.pop();
+    setPila(copia);
+    setPantalla(anterior);
+  };
+
+  const entrar = (u) => {
+    setUsuario(u);
+    setPila([]);
+    setPantalla("catalogo");
+    avisar("ok", `Bienvenido, ${u.nombre}`);
+  };
+
+  const salir = () => {
+    setUsuario(null);
+    setPila([]);
+    setPantalla("login");
+  };
+
+  const registrarUsuario = (nuevo) => {
+    setUsuarios([...usuarios, nuevo]);
+    setPila([]);
+    setPantalla("login");
+    avisar("ok", "Cuenta creada. Ya puedes iniciar sesión.");
+  };
+
+  const unirseCola = (libroId) => {
+    setLibros(libros.map((l) => (l.id === libroId ? { ...l, cola: [...l.cola, usuario.codigo] } : l)));
+    avisar("ok", "Te uniste a la lista de espera");
+  };
+
+  const prestar = (codigo, libroId) => {
+    const fecha = hoy();
+    const nuevo = {
+      id: prestamos.length + 1,
+      libroId,
+      codigo,
+      fecha: aISO(fecha),
+      vence: aISO(sumarDiasHabiles(fecha, plazo)),
+      devuelto: null,
+    };
+    setPrestamos([...prestamos, nuevo]);
+    // si el estudiante estaba en la cola de ese libro, sale de ella
+    setLibros(libros.map((l) => (l.id === libroId ? { ...l, cola: l.cola.filter((c) => c !== codigo) } : l)));
+    avisar("ok", `Préstamo registrado. Vence el ${nuevo.vence}`);
+  };
+
+  const devolver = (prestamoId) => {
+    const p = prestamos.find((x) => x.id === prestamoId);
+    const m = calcularMulta(p.vence);
+    setPrestamos(prestamos.map((x) => (x.id === prestamoId ? { ...x, devuelto: aISO(hoy()) } : x)));
+    const libro = libros.find((l) => l.id === p.libroId);
+    let texto = "Devolución registrada.";
+    if (m > 0) texto += ` Multa: ${soles(m)}.`;
+    if (libro.cola.length > 0) texto += ` Avisar al siguiente en la cola: ${libro.cola[0]}.`;
+    avisar(m > 0 ? "alerta" : "ok", texto);
+  };
+
+  const guardarLibro = (datos, id) => {
+    if (id) {
+      setLibros(libros.map((l) => (l.id === id ? { ...l, ...datos } : l)));
+      avisar("ok", "Libro actualizado");
+    } else {
+      const nuevoId = libros.reduce((m, l) => Math.max(m, l.id), 0) + 1;
+      setLibros([...libros, { id: nuevoId, ...datos, cola: [] }]);
+      avisar("ok", "Libro agregado al catálogo");
+    }
+  };
+
+  const eliminarLibro = (l) => {
+    if (prestamos.some((p) => p.libroId === l.id)) {
+      avisar("alerta", "No se puede eliminar: el libro tiene préstamos registrados");
+      return;
+    }
+    if (!window.confirm(`¿Eliminar "${l.titulo}" del catálogo?`)) return;
+    setLibros(libros.filter((x) => x.id !== l.id));
+    avisar("ok", "Libro eliminado");
+  };
+
+  const cambiarPlazo = (n) => {
+    setPlazo(n);
+    avisar("ok", `Plazo de préstamo actualizado: ${n} días hábiles`);
+  };
+
+  const restablecer = () => {
+    if (!window.confirm("¿Restablecer todos los datos a los de ejemplo? Se perderán los cambios.")) return;
+    setUsuarios(USUARIOS_INICIALES);
+    setLibros(LIBROS_INICIALES);
+    setPrestamos(PRESTAMOS_INICIALES);
+    setPlazo(DIAS_PRESTAMO_INICIAL);
+    avisar("ok", "Datos restablecidos");
+  };
+
+  const esBiblio = usuario && usuario.rol === "bibliotecario";
+  const libro = libros.find((l) => l.id === libroSel);
+
+  return (
+    <div className="app">
+      <header className="barra">
+        <span className="marca">BiblioEscolar</span>
+        {usuario && (
+          <nav>
+            {pila.length > 0 && (
+              <button className="nav" onClick={volver}>← Volver</button>
+            )}
+            <button className={pantalla === "catalogo" ? "nav activo" : "nav"} onClick={() => irA("catalogo")}>
+              Catálogo
+            </button>
+            {esBiblio && (
+              <button className={pantalla === "admin" ? "nav activo" : "nav"} onClick={() => irA("admin")}>
+                Libros
+              </button>
+            )}
+            <button className={pantalla === "prestamos" ? "nav activo" : "nav"} onClick={() => irA("prestamos")}>
+              {esBiblio ? "Préstamos" : "Mis préstamos"}
+            </button>
+            <span className="usuario">{usuario.nombre}</span>
+            <button className="nav" onClick={salir}>Salir</button>
+          </nav>
+        )}
+      </header>
+
+      {aviso && (
+        <div className={`aviso ${aviso.tipo}`} role="status" aria-live="polite">
+          {aviso.texto}
+        </div>
+      )}
+
+      <main>
+        {!usuario && pantalla === "login" && <Login usuarios={usuarios} onLogin={entrar} irA={irA} />}
+        {!usuario && pantalla === "registro" && (
+          <Registro usuarios={usuarios} onRegistrar={registrarUsuario} volver={volver} />
+        )}
+        {usuario && pantalla === "catalogo" && <Catalogo libros={libros} prestamos={prestamos} irA={irA} />}
+        {usuario && pantalla === "detalle" && (
+          <Detalle libro={libro} prestamos={prestamos} usuario={usuario} plazo={plazo} onUnirseCola={unirseCola} irA={irA} />
+        )}
+        {usuario && pantalla === "prestamos" && esBiblio && (
+          <GestionPrestamos
+            libros={libros}
+            prestamos={prestamos}
+            usuarios={usuarios}
+            onPrestar={prestar}
+            plazo={plazo}
+            onCambiarPlazo={cambiarPlazo}
+            onDevolver={devolver}
+          />
+        )}
+        {usuario && pantalla === "admin" && esBiblio && (
+          <AdminLibros
+            libros={libros}
+            prestamos={prestamos}
+            onGuardar={guardarLibro}
+            onEliminar={eliminarLibro}
+            onRestablecer={restablecer}
+          />
+        )}
+        {usuario && pantalla === "prestamos" && !esBiblio && (
+          <MisPrestamos libros={libros} prestamos={prestamos} usuario={usuario} />
+        )}
+      </main>
+    </div>
+  );
+}
+
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>
